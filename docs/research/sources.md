@@ -1,12 +1,12 @@
-# Sources - M1
+# Research Sources - Smart Queue Rwanda
 
-- Interview 1-5 (5 Nov 2026, Rwamagana)
-- [S1] Rwanda Today (2022)
-- [S2] The New Times (2019)
-- [S3] Icyemezo et al. (2017)
-- [S4] National Bank of Rwanda
-- [S5] The New Times - SACCOs automated
-- [S6] Wavetec
-- [S7] Qmatic
-- [S8] SourceForge
-- [S9] Qminder
+## Competitor Analysis
+| App | What they do | What we do better |
+| :--- | :--- | :--- |
+| Qmatic | Hospital queue system | Made for Rwanda clinics, works offline, Kinyarwanda |
+| QLess | SMS queue | Free for small clinics, no expensive hardware |
+| Manual paper tickets | Paper queue at clinics | Digital, no lost tickets, live wait time |
+
+## Sources
+- Interviews with clinic staff in Kigali - see docs/m1-discovery/T6-M1-Discovery.pdf
+- Rwanda Ministry of Health - Digital Health Strategy

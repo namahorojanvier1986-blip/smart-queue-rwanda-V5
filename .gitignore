@@ -5,3 +5,4 @@ backend/.env
 frontend/.env
 .env
 dist/
+smart-queue-rwanda-V5/

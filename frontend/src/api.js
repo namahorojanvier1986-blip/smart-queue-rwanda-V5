@@ -1,5 +1,5 @@
 // Thin wrapper around fetch for the Smart Queue REST API.
-const BASE = (import.meta.env.VITE_API_URL || '') + '/api';
+const BASE = (import.meta.env.VITE_API_URL || 'https://smart-queue-rwanda-v5.onrender.com') + '/api';
 const SESSION_KEY = 'sq_session';
 const SIGNOUT_KEY = 'sq_signout_reason';
 

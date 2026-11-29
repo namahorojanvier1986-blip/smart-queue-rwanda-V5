@@ -110,8 +110,8 @@ const NOTIF = {
 
 const en = {
   'lang.choose': 'Language',
-  'brand.product': 'SmartQueue',
-  'brand.sub': 'Smart queue for financial institutions',
+  'brand.product': 'Umucyo Sacco',
+  'brand.sub': 'Umucyo Sacco · SmartQueue',
   'nav.home': 'Home',
   'nav.kiosk': 'Get a ticket',
   'nav.track': 'Track my ticket',
@@ -468,12 +468,12 @@ const en = {
 
   // First-run setup
   'setup.title': 'Set up your institution',
-  'setup.lead': 'Welcome! This is the first time SmartQueue is running here. Setup takes about a minute and is done only once.',
+  'setup.lead': 'Welcome! This is the first time Umucyo Sacco is running here. Setup takes about a minute and is done only once.',
   'setup.step1': 'Institution',
   'setup.step2': 'Services & counters',
   'setup.step3': 'Manager account',
   'setup.instName': 'Institution name',
-  'setup.instPlaceholder': 'e.g. Kigali Savings Bank',
+  'setup.instPlaceholder': 'e.g. Umucyo Sacco',
   'setup.branch': 'Branch / location (optional)',
   'setup.branchPlaceholder': 'e.g. Nyarugenge Branch',
   'setup.lang': 'Default language for customers',
@@ -500,8 +500,8 @@ const en = {
 
 const rw = {
   'lang.choose': 'Ururimi',
-  'brand.product': 'SmartQueue',
-  'brand.sub': "Umurongo w'ikoranabuhanga w'ibigo by'imari",
+  'brand.product': 'Umucyo Sacco',
+  'brand.sub': 'Umucyo Sacco · SmartQueue',
   'nav.home': 'Ahabanza',
   'nav.kiosk': 'Fata tike',
   'nav.track': 'Kurikirana tike',
@@ -849,12 +849,12 @@ const rw = {
   'adm.settingsSaved': 'Igenamiterere ryabitswe',
 
   'setup.title': 'Tunganya ikigo cyawe',
-  'setup.lead': "Murakaza neza! Ni ubwa mbere SmartQueue ikoreshejwe hano. Bifata nk'umunota umwe, kandi bikorwa rimwe gusa.",
+  'setup.lead': "Murakaza neza! Ni ubwa mbere Umucyo Sacco ikoreshejwe hano. Bifata nk'umunota umwe, kandi bikorwa rimwe gusa.",
   'setup.step1': 'Ikigo',
   'setup.step2': 'Serivisi na konteri',
   'setup.step3': "Konti y'umuyobozi",
   'setup.instName': "Izina ry'ikigo",
-  'setup.instPlaceholder': 'urugero: Kigali Savings Bank',
+  'setup.instPlaceholder': 'urugero: Umucyo Sacco',
   'setup.branch': 'Ishami / aho giherereye (si ngombwa)',
   'setup.branchPlaceholder': 'urugero: Ishami rya Nyarugenge',
   'setup.lang': "Ururimi rusanzwe rw'abakiriya",

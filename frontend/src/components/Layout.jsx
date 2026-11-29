@@ -3,11 +3,11 @@ import BackButton from './BackButton.jsx';
 import { getSession, setSession } from '../api.js';
 import { LanguageSwitcher, useApp } from '../i18n.jsx';
 
-/** Header brand: the institution's own name, with "SmartQueue" as the product line. */
+/** Header brand: Umucyo Sacco, with "SmartQueue" as the product line. */
 export function Brand({ subtitle, to = '/' }) {
   const { info, t } = useApp();
-  const name = info?.institutionName || t('brand.product');
-  const sub = subtitle ?? (info?.branchName ? `${info.branchName} · SmartQueue` : 'SmartQueue');
+  const name = 'Umucyo Sacco';
+  const sub = subtitle ?? (info?.branchName ? `${info.branchName} · SmartQueue` : 'Umucyo Sacco · SmartQueue');
   return (
     <Link to={to} className="brand" aria-label={name}>
       <span className="brand-mark">Q</span>
@@ -67,7 +67,7 @@ export default function Layout() {
         )}
         <Outlet />
       </main>
-      <footer className="footer">SmartQueue · {t('footer')}</footer>
+      <footer className="footer">Umucyo Sacco · {t('footer')}</footer>
     </div>
   );
 }

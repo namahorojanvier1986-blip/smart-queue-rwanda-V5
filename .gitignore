@@ -5,4 +5,11 @@ backend/.env
 frontend/.env
 .env
 dist/
-smart-queue-rwanda-V5/
+frontend/dist/
+backend/dist/
+.idea/
+.run/
+*.log
+.DS_Store
+
+

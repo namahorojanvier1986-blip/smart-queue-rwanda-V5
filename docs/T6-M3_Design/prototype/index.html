@@ -1,76 +1,395 @@
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Queue - Umucyo SACCO Rwamagana</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f0f4f0;
+      color: #222;
+    }
+
+    header {
+      background: #006400;
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 22px;
+    }
+
+    header p {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    nav {
+      display: flex;
+      background: white;
+      border-bottom: 2px solid #006400;
+    }
+
+    nav button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      background: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      background: #006400;
+      color: white;
+    }
+
+    .page {
+      display: none;
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #006400;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 10px 0 5px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .btn-green {
+      width: 100%;
+      background: #006400;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .btn-orange {
+      width: 100%;
+      background: #FF7A00;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .btn-grey {
+      width: 100%;
+      background: #eee;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .ticket-box {
+      background: #e8f5e8;
+      border: 2px dashed #006400;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .ticket-box h3 {
+      font-size: 28px;
+      color: #006400;
+    }
+
+    .ticket-box p {
+      margin-top: 6px;
+    }
+
+    .queue-item {
+      display: flex;
+      justify-content: space-between;
+      background: #f8f8f8;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border-left: 5px solid #006400;
+    }
+
+    .queue-item.priority {
+      border-left-color: #FF7A00;
+      background: #fff4e6;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #006400;
+      color: white;
+    }
+
+    .badge-p {
+      background: #FF7A00;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      background: white;
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat b {
+      font-size: 26px;
+      color: #006400;
+      display: block;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .small {
+      font-size: 12px;
+      color: #666;
+      margin-top: 6px;
+    }
+  </style>
 </head>
 
 <body>
+
   <header>
-    <h1>UMUCYO SACCO - RWAMAGANA</h1>
-    <p>Smart Queue Rwanda V5 | Team 6</p>
+    <h1>Smart Queue - Umucyo SACCO Rwamagana</h1>
+    <p>Take a ticket, leave, SMS will call you back</p>
   </header>
 
   <nav>
-    <button onclick="showPage('customer')">Customer - Fata Ticket</button>
-    <button onclick="showPage('teller')">Teller - Claudine</button>
-    <button onclick="showPage('manager')">Manager - Jean Paul</button>
+    <button onclick="showPage('customer',this)" class="active">Customer</button>
+    <button onclick="showPage('teller',this)">Teller</button>
+    <button onclick="showPage('manager',this)">Manager</button>
   </nav>
 
   <!-- CUSTOMER -->
-  <section id="customer" class="page">
-    <h2>Muraho! Fata Ticket / Take Ticket</h2>
-    <label>Phone Number:</label>
-    <input id="phone" placeholder="0788 123 456">
-    <label>Choose Service:</label>
-    <div>
-      <button class="service" onclick="selectService('Savings')">Savings</button>
-      <button class="service" onclick="selectService('Withdrawal')">Withdrawal</button>
-      <button class="service" onclick="selectService('Loan')">Loan</button>
-      <button class="service" onclick="selectService('Account Opening')">Account Opening</button>
+  <div id="customer" class="page active">
+    <div class="card">
+      <h2>Get Your Ticket</h2>
+      <label>Phone Number</label>
+      <input id="phone" type="tel" placeholder="0788 123 456">
+      <label>Service</label>
+      <select id="service">
+        <option>Withdrawal</option>
+        <option>Deposit / Savings</option>
+        <option>Loan</option>
+        <option>Account Opening</option>
+        <option>Other</option>
+      </select>
+      <label>Priority?</label>
+      <select id="priority">
+        <option value="Normal">No - Normal</option>
+        <option value="Elderly">Yes - Elderly (65+)</option>
+        <option value="Pregnant">Yes - Pregnant</option>
+        <option value="Disabled">Yes - Disabled</option>
+      </select>
+      <button class="btn-orange" onclick="getTicket()">Get Ticket</button>
+      <p class="small">Example: 0788123456 - No phone? Teller can help you.</p>
     </div>
-    <label>Priority?</label>
-    <select id="priority">
-      <option value="No">No - Normal</option>
-      <option value="Elderly">Elderly</option>
-      <option value="Pregnant">Pregnant</option>
-      <option value="Disabled">Disabled</option>
-    </select>
-    <button class="big" onclick="takeTicket()">FATA TICKET</button>
-    <div id="ticketResult"></div>
-  </section>
+
+    <div id="ticketResult" class="ticket-box hidden">
+      <h3 id="ticketNumber">A-001</h3>
+      <p id="ticketInfo">Please wait ~5 min</p>
+      <p><b>Service:</b> <span id="ticketService"></span></p>
+      <p><b>SMS will be sent to:</b> <span id="ticketPhone"></span></p>
+      <p style="font-size:13px; margin-top:8px;">You can leave now. We will SMS you when it is your turn.</p>
+    </div>
+
+    <div class="card">
+      <h2>Now Serving</h2>
+      <p id="nowServingCustomer" style="font-size:20px; font-weight:bold;">- None -</p>
+      <h2 style="margin-top:14px;">Queue - <span id="queueCount">0</span> Waiting</h2>
+      <div id="queueListCustomer"></div>
+    </div>
+  </div>
 
   <!-- TELLER -->
-  <section id="teller" class="page" style="display:none">
-    <h2>TELLER - Counter 2 - Claudine</h2>
-    <div class="card">Now Serving: <b id="nowServing">-</b></div>
-    <div class="card">Waiting: <b id="waitingCount">0</b> | Avg Wait: 28 min</div>
-    <button class="big" onclick="callNext()">CALL NEXT</button>
-    <button onclick="completeTicket()">COMPLETE</button>
-    <button onclick="noShow()">NO SHOW</button>
-    <h3>Queue List:</h3>
-    <ul id="queueList"></ul>
-  </section>
+  <div id="teller" class="page">
+    <div class="card">
+      <h2>Teller - Claudine - Counter 1</h2>
+      <p><b>Now Serving:</b> <span id="nowServingTeller">- None -</span></p>
+      <p><b>Waiting:</b> <span id="waitingTeller">0</span></p>
+      <button class="btn-green" onclick="callNext()">CALL NEXT</button>
+      <button class="btn-grey" onclick="completeCurrent()">COMPLETE - Finish Current</button>
+      <button class="btn-grey" onclick="markNoShow()">NO SHOW - Customer Not Here</button>
+    </div>
+    <div class="card">
+      <h2>Queue List</h2>
+      <div id="queueListTeller"></div>
+    </div>
+  </div>
 
   <!-- MANAGER -->
-  <section id="manager" class="page" style="display:none">
-    <h2>MANAGER - Jean Paul - Umucyo SACCO</h2>
-    <div class="card">Today Served: <b id="servedCount">0</b></div>
-    <div class="card">Waiting: <b id="managerWaiting">0</b></div>
-    <div class="card">Avg Wait: 32 min | Peak: 11:00-12:00</div>
-    <h3>Counters:</h3>
-    <p>Counter 1: <span id="c1">Free</span></p>
-    <p>Counter 2: <span id="c2">Free</span></p>
-    <p>Counter 3: <span id="c3">Free</span></p>
-    <button onclick="exportReport()">Export Daily Report</button>
-    <div id="report"></div>
-  </section>
+  <div id="manager" class="page">
+    <div class="stats">
+      <div class="stat"><b id="statServed">0</b><span>Served Today</span></div>
+      <div class="stat"><b id="statWaiting">0</b><span>Waiting Now</span></div>
+      <div class="stat"><b id="statCounters">3</b><span>Counters Open</span></div>
+      <div class="stat"><b id="statAvg">32 min</b><span>Avg Wait Time</span></div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h2>Daily Report</h2>
+      <p>Served: <b id="reportServed">0</b> | Waiting: <b id="reportWaiting">0</b> | Peak: 11:00 - 12:00</p>
+      <button class="btn-green" onclick="exportReport()">Export Daily Report</button>
+      <p id="exportMsg" class="small"></p>
+    </div>
+    <div class="card">
+      <h2>Live Queue</h2>
+      <div id="queueListManager"></div>
+    </div>
+  </div>
 
-  <footer>Team 6: Janvier Namahoro | Jeavis Karzuah | Eraste Hakizimana</footer>
-  <script src="app.js"></script>
+  <script>
+    let queue = [];
+    let normalCount = 0;
+    let priorityCount = 0;
+    let servedCount = 0;
+    let currentServing = null;
+
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function getTicket() {
+      let phone = document.getElementById('phone').value.trim();
+      let service = document.getElementById('service').value;
+      let priority = document.getElementById('priority').value;
+      if (!phone) { alert('Please enter phone number'); return; }
+      if (phone.length < 10) { alert('Please enter a valid phone number'); return; }
+
+      let ticketNo;
+      let isPriority = priority !== 'Normal';
+      if (isPriority) { priorityCount++; ticketNo = 'P-' + String(priorityCount).padStart(3, '0'); }
+      else { normalCount++; ticketNo = 'A-' + String(normalCount).padStart(3, '0'); }
+
+      let ticket = { no: ticketNo, phone: phone, service: service, priority: priority, isPriority: isPriority, time: new Date().toLocaleTimeString() };
+      if (isPriority) { queue.unshift(ticket); } else { queue.push(ticket); }
+
+      document.getElementById('ticketResult').classList.remove('hidden');
+      document.getElementById('ticketNumber').textContent = ticketNo;
+      document.getElementById('ticketService').textContent = service + ' - ' + priority;
+      document.getElementById('ticketPhone').textContent = phone;
+      document.getElementById('ticketInfo').textContent = isPriority ? 'Priority - You will be served FIRST' : 'Please wait ~5 min - SMS will reach you';
+      document.getElementById('phone').value = '';
+      render();
+    }
+
+    function callNext() {
+      if (queue.length === 0) { alert('Queue is empty - No customers waiting'); return; }
+      if (currentServing) { alert('Please COMPLETE current customer first'); return; }
+      currentServing = queue.shift();
+      alert('Now Serving ' + currentServing.no + ' - SMS sent to ' + currentServing.phone);
+      render();
+    }
+
+    function completeCurrent() {
+      if (!currentServing) { alert('No customer being served'); return; }
+      servedCount++;
+      alert(currentServing.no + ' Completed - Thank you!');
+      currentServing = null;
+      render();
+    }
+
+    function markNoShow() {
+      if (!currentServing) { alert('No customer being served'); return; }
+      alert(currentServing.no + ' marked as NO SHOW');
+      currentServing = null;
+      render();
+    }
+
+    function exportReport() {
+      document.getElementById('exportMsg').textContent = 'Daily Report Exported - Served: ' + servedCount + ', Waiting: ' + queue.length + ', Avg: 32 min, Peak: 11-12';
+    }
+
+    function render() {
+      let nowText = currentServing ? currentServing.no + ' - ' + currentServing.service : '- None -';
+      document.getElementById('nowServingCustomer').textContent = nowText;
+      document.getElementById('nowServingTeller').textContent = nowText;
+      document.getElementById('waitingTeller').textContent = queue.length;
+      document.getElementById('queueCount').textContent = queue.length;
+      document.getElementById('statServed').textContent = servedCount;
+      document.getElementById('statWaiting').textContent = queue.length;
+      document.getElementById('reportServed').textContent = servedCount;
+      document.getElementById('reportWaiting').textContent = queue.length;
+
+      let html = queue.length === 0 ? '<p>No customers waiting</p>' : '';
+      queue.forEach((t, i) => {
+        html += '<div class="queue-item ' + (t.isPriority ? 'priority' : '') + '"><span><b>' + t.no + '</b> - ' + t.service + '<br><small>' + t.phone + ' | ' + t.time + '</small></span><span class="badge ' + (t.isPriority ? 'badge-p' : '') + '">' + t.priority + '</span></div>';
+      });
+      document.getElementById('queueListCustomer').innerHTML = html;
+      document.getElementById('queueListTeller').innerHTML = html;
+      document.getElementById('queueListManager').innerHTML = html;
+    }
+    render();
+  </script>
 </body>
 
 </html>

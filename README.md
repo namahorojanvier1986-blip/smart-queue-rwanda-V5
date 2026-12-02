@@ -61,5 +61,15 @@ Smart Queue Rwanda replaces paper tickets with a digital queue for all financial
 - Tools: Git, GitHub, VS Code
 
 ## Project Structure
-git add README.md
-git commit -m "Add full README - SmartQueue Rwanda"
+smart-queue-rwanda-V5/
+├── frontend/               # React app
+│   ├── src/
+│   │   ├── pages/          # Customer, Display, Teller pages
+│   │   └── api.js          # API connection
+│   └── package.json
+├── backend/                # Express API
+│   ├── src/
+│   │   └── app.js          # API routes
+│   └── package.json
+├── README.md
+└── .gitignore

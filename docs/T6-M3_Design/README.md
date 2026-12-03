@@ -1,4 +1,4 @@
-# M3 - Design - SQMS Umwalimu SACCO
+# M3 - Design - SQMS Umucyo Sacco
 
 ## Files
 - `prototype/index.html` - Clickable prototype

@@ -61,15 +61,66 @@ Smart Queue Rwanda replaces paper tickets with a digital queue for all financial
 - Tools: Git, GitHub, VS Code
 
 ## Project Structure
+
 smart-queue-rwanda-V5/
-├── frontend/               # React app
+├── frontend/ - React app
 │   ├── src/
-│   │   ├── pages/          # Customer, Display, Teller pages
-│   │   └── api.js          # API connection
+│   │   ├── pages/ - Customer, Display, Teller pages
+│   │   └── api.js - API connection
 │   └── package.json
-├── backend/                # Express API
+├── backend/ - Express API
 │   ├── src/
-│   │   └── app.js          # API routes
+│   │   └── app.js - API routes
 │   └── package.json
 ├── README.md
 └── .gitignore
+
+## How to Run
+
+### 1. Backend
+
+cd backend
+npm install
+npm run dev
+
+### 2. Frontend
+
+cd frontend
+npm install
+npm run dev
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | /api/services | List services + waiting count + ETA |
+| POST | /api/tickets | Create a new ticket |
+| GET | /api/tickets?service_id=1 | List tickets for a service |
+| PATCH | /api/tickets/:id/call | Call next ticket |
+| PATCH | /api/tickets/:id/complete | Complete ticket |
+| GET | /api/tickets/now-serving | Get currently serving tickets |
+
+## Demo Flow - For Lecturer
+
+1. Open http://localhost:5173 - Take a ticket for Cash Deposit
+2. Open http://localhost:5173/display - See "Now Serving"
+3. Open http://localhost:5173/teller - Click "Call Next"
+
+## Services in Demo - Umucyo Sacco, Rwamagana
+
+- Cash Deposit
+- Cash Withdrawal
+- Account Opening
+- Loans & Credit
+- Customer Care
+
+## Team - Team 6
+
+- Eraste Hakiziman - M06109/2026 - Frontend / Documentation & Testing
+- Jeavis Karzuah - M05499/2026 - Frontend Developer
+- Janvier Namahoro - M04845/2025 - Team Leader / Backend & Integration
+
+University: University of Lay Adventists of Kigali / Rwamagana Campus
+Course: Software Engineering and User Centered Design
+Lecturer: Mr. MUGIRANEZA HIMBAZA Yves
+Year: 2026

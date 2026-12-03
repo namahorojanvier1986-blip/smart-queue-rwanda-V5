@@ -62,15 +62,21 @@ Smart Queue Rwanda replaces paper tickets with a digital queue for all financial
 
 ## Project Structure
 
+```
 smart-queue-rwanda-V5/
-├── frontend/ - React app
-│   ├── src/
-│   │   ├── pages/ - Customer, Display, Teller pages
-│   │   └── api.js - API connection
-│   └── package.json
-├── backend/ - Express API
-│   ├── src/
-│   │   └── app.js - API routes
-│   └── package.json
-├── README.md
+├── README.md - project summary, team, how to run
+├── docs/
+│   ├── m1-discovery/ - problem statement, interviews, personas
+│   ├── m2-requirements/ - SRS, user stories, use case diagram
+│   ├── m3-design/ - architecture, ER, UML, prototype link
+│   ├── m4-implementation/ - progress report
+│   ├── m5-testing/ - test plan, results, usability report
+│   ├── m6-defence/ - slides, demo video
+│   ├── research/ - sources.md, competitor analysis
+│   └── ai-use-log.md - how you used AI tools
+├── src/
+│   ├── frontend/ - React app (Customer, Display, Teller pages)
+│   └── backend/ - Express API (app.js)
+├── tests/ - automated tests
 └── .gitignore
+```

@@ -72,7 +72,7 @@ Personas: Eric (34, businessman), Mama Rose (66, elderly), Grace (29, teacher), 
 - Must = ~61% of effort
 
 ### 6. Jira / Trello Board
-- Board Link: [PASTE YOUR JIRA/TRELLO LINK HERE]
+- Board Link: **Jira Board:** https://namahorojanvier1986-1796324950988.atlassian.net/jira/software/projects/KAN/boards/2
 - Screenshot: [ADD SCREENSHOT FILE NAME HERE - e.g. T6-M2-Board-Screenshot.png]
 
 ### 7. User Validation

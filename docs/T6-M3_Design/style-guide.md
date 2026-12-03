@@ -1,4 +1,4 @@
-# SQMS Style Guide - Umwalimu SACCO
+# SQMS Style Guide - Umucyo Sacco
 
 ## Colors
 - Primary Blue: #0b5cad - Buttons, Titles

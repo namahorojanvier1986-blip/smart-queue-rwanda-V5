@@ -59,12 +59,8 @@ Smart Queue Rwanda replaces paper tickets with a digital queue for all financial
 - Backend: Node.js + Express
 - Database: PostgreSQL (Neon)
 - Tools: Git, GitHub, VS Code
-
 ##  Project Structure
 
-This is how the Smart Queue Rwanda project is organised:
-
-```text
 smart-queue-rwanda-V5/
 |-- README.md - project summary, team, how to run
 |-- Dockerfile - production build

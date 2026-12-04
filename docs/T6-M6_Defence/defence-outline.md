@@ -47,6 +47,7 @@ Course: Software Engineering and User-Centred Design | Team: T6 | Tag: m6
 > Click: COMPLETE
 > Show: "Served +1, Counter Free"
 
+
 **Step 4 - Manager (Jean Paul):**
 > Click: Manager page
 > Show: Served, Waiting, Counters, Daily Report

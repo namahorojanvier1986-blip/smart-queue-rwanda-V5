@@ -72,7 +72,7 @@ export default function TicketStatus() {
     }
   }, [tk, permission, notif]);
 
-  useEffect(() => () => (document.title = 'SmartQueue'), []);
+  useEffect(() => () => (document.title = 'UMUCYO SACCO - Rwamagana'), []);
 
   async function enableAlerts() {
     if (!notificationsSupported) return;
@@ -82,8 +82,8 @@ export default function TicketStatus() {
   }
 
   async function markRead() {
-    await api(`/tickets/${code}/notifications/read`, { method: 'POST' }).catch(() => {});
-    document.title = 'SmartQueue';
+    await api(`/tickets/${code}/notifications/read`, { method: 'POST' }).catch(() => { });
+    document.title = 'UMUCYO SACCO - Rwamagana';
     refresh();
   }
 

@@ -2,6 +2,11 @@
 ## Milestone 4: Implementation - Progress Report
 Course: Software Engineering and User-Centred Design | Team: T6 | Tag: m4
 
+> **🚀 Live Demo:** Open `docs/T6-M3_Design/prototype/index.html` in your browser
+> **How to test in 30 seconds:** Enter `0788123456` > Choose `Withdrawal` > Click `FATA TICKET` > Go to Teller page > Click `CALL NEXT`
+
+---
+
 ### Team 6
 - Janvier Namahoro - Project Manager; Business and Requirements Analyst
 - Jeavis Karzuah - UX / UI Designer; Technical Lead

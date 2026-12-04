@@ -64,23 +64,32 @@ Smart Queue Rwanda replaces paper tickets with a digital queue for all financial
 - Database: PostgreSQL (Neon)
 - Tools: Git, GitHub, VS Code
 
-## Project Structure
+##  Project Structure
 
-```
+This is how the Smart Queue Rwanda project is organised:
+
+```text
 smart-queue-rwanda-V5/
-â”œâ”€â”€ README.md - project summary, team, how to run
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ m1-discovery/ - problem statement, interviews, personas
-â”‚   â”œâ”€â”€ m2-requirements/ - SRS, user stories, use case diagram
-â”‚   â”œâ”€â”€ m3-design/ - architecture, ER, UML, prototype link
-â”‚   â”œâ”€â”€ m4-implementation/ - progress report
-â”‚   â”œâ”€â”€ m5-testing/ - test plan, results, usability report
-â”‚   â”œâ”€â”€ m6-defence/ - slides, demo video
-â”‚   â”œâ”€â”€ research/ - sources.md, competitor analysis
-â”‚   â””â”€â”€ ai-use-log.md - how you used AI tools
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ frontend/ - React app (Customer, Display, Teller pages)
-â”‚   â””â”€â”€ backend/ - Express API (app.js)
-â”œâ”€â”€ tests/ - automated tests
-â””â”€â”€ .gitignore
-```
+|-- README.md - project summary, team, how to run
+|-- Dockerfile - production build
+|-- .dockerignore
+|-- .env.example - example environment variables
+|-- .gitignore
+|
+|-- docs/
+|   |-- T6-M1_Discovery/ - problem statement, interviews, personas
+|   |-- T6-M2_Requirements/ - SRS, user stories, use case diagram
+|   |-- T6-M3_Design/ - architecture, ER, UML, prototype link
+|   |-- T6-M4_Implementation/ - progress report
+|   |-- T6-M5_Testing/ - test plan, results, usability report
+|   |-- T6-M6_Defence/ - slides, demo video
+|   |-- T6-Research/ - sources.md, competitor analysis
+|   |-- diagrams/ - all 16 figures from final report
+|   |-- screenshots/ - UI screenshots
+|   |-- ai-use-log.md - how AI tools were used
+|
+|-- src/
+|   |-- frontend/ - React app (Customer, Display, Teller pages)
+|   |-- backend/ - Express API (app.js)
+|
+|-- tests/ - automated tests

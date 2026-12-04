@@ -1,18 +1,270 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b3d6e" />
-    <meta name="description" content="Umucyo Sacco - Smart Queue Management System. Get a number, follow your place in line on your phone, and come back when it is your turn." />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b3d6e'/><text x='16' y='22' font-size='16' font-family='Arial' font-weight='700' fill='%23fad201' text-anchor='middle'>Q</text></svg>" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>Umucyo Sacco - SmartQueue</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Queue Rwanda</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #111
+    }
+
+    header {
+      background: #007a33;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0
+    }
+
+    header b {
+      font-size: 20px
+    }
+
+    header b span {
+      color: #fcd116
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600
+    }
+
+    .hero {
+      background: #007a33;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 10px
+    }
+
+    .hero p {
+      opacity: .9;
+      max-width: 600px;
+      margin: 0 auto 20px
+    }
+
+    .hero button {
+      background: #fcd116;
+      border: 0;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 16px
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    @media(max-width:700px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .08)
+    }
+
+    .card h2 {
+      margin-bottom: 12px;
+      color: #007a33
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px
+    }
+
+    .btn {
+      width: 100%;
+      background: #007a33;
+      color: #fff;
+      border: 0;
+      padding: 13px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 14px;
+      font-size: 16px
+    }
+
+    .ticket {
+      background: #e8f5e9;
+      border: 2px dashed #007a33;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 16px;
+      display: none
+    }
+
+    .ticket h3 {
+      font-size: 28px;
+      color: #007a33
+    }
+
+    .service {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .badge {
+      background: #fff3cd;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .queue-item {
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 13px
+    }
+  </style>
+</head>
+
+<body>
+  <header><b>Smart Queue <span>Rwanda</span></b>
+    <nav><a href="#">Home</a><a href="#join">Join Queue</a><a href="#status">Live Status</a></nav>
+  </header>
+  <div class="hero">
+    <h1>No More Long Queues in Rwanda</h1>
+    <p>Join a queue from your phone, get your ticket number, and come when it's your turn. For RRA, RSSB, Immigration,
+      Hospitals & Banks.</p><button onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">Join
+      Queue Now →</button>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card" id="join">
+        <h2>🎟️ Get Your Ticket</h2>
+        <label>Choose Institution</label>
+        <select id="inst">
+          <option>RRA - Kigali</option>
+          <option>RSSB - Kigali</option>
+          <option>Immigration - Kigali</option>
+          <option>CHUK Hospital</option>
+          <option>Bank of Kigali - KN 3 Rd</option>
+        </select>
+        <label>Choose Service</label>
+        <select id="service">
+          <option>Tax Clearance</option>
+          <option>ID / Passport</option>
+          <option>Pension / RSSB Service</option>
+          <option>Consultation</option>
+          <option>Account Opening</option>
+        </select>
+        <label>Your Names</label><input id="name" placeholder="e.g. Janvier Namahoro">
+        <label>Phone Number</label><input id="phone" placeholder="0788 123 456">
+        <button class="btn" onclick="joinQueue()">Get Ticket Number</button>
+        <div class="ticket" id="ticket">
+          <p>YOUR TICKET</p>
+          <h3 id="ticketNo">A-001</h3>
+          <p id="ticketInfo"></p>
+          <p><b>Estimated Wait: <span id="wait">15 min</span></b></p>
+          <p style="font-size:13px;color:#666">Show this at reception. You will get SMS when your turn is near.</p>
+        </div>
+      </div>
+      <div class="card" id="status">
+        <h2>📊 Live Queue Status</h2>
+        <div class="service">
+          <div><b>RRA - Kigali</b>
+            <div style="font-size:13px;color:#666">Now Serving: A-042 • 12 waiting</div>
+          </div><span class="badge">⏱ 25 min</span>
+        </div>
+        <div class="service">
+          <div><b>Immigration - Kigali</b>
+            <div style="font-size:13px;color:#666">Now Serving: B-018 • 8 waiting</div>
+          </div><span class="badge">⏱ 18 min</span>
+        </div>
+        <div class="service">
+          <div><b>RSSB - Kigali</b>
+            <div style="font-size:13px;color:#666">Now Serving: C-105 • 20 waiting</div>
+          </div><span class="badge">⏱ 35 min</span>
+        </div>
+        <div class="service">
+          <div><b>CHUK Hospital</b>
+            <div style="font-size:13px;color:#666">Now Serving: D-031 • 5 waiting</div>
+          </div><span class="badge">⏱ 10 min</span>
+        </div>
+        <h2 style="margin-top:20px">👥 Your Queue</h2>
+        <div id="myQueue">
+          <p style="color:#888">No ticket yet. Join a queue above.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>Smart Queue Rwanda • M4 Implementation • Works offline - No server needed</footer>
+  <script>
+    let n = 42;
+    function joinQueue() {
+      let name = document.getElementById('name').value || 'Guest';
+      let inst = document.getElementById('inst').value;
+      let serv = document.getElementById('service').value;
+      n++; let ticket = 'A-' + String(n).padStart(3, '0');
+      document.getElementById('ticket').style.display = 'block';
+      document.getElementById('ticketNo').innerText = ticket;
+      document.getElementById('ticketInfo').innerText = name + ' • ' + inst + ' • ' + serv;
+      document.getElementById('myQueue').innerHTML = '<div class="queue-item"><b>' + ticket + ' - ' + serv + '</b><span>Position: 5 • ~15 min</span></div><div class="queue-item"><span>' + inst + '</span><span style="color:green"><b>● Waiting</b></span></div>';
+      alert('Ticket ' + ticket + ' created for ' + name + '! This is a demo - in real app you get SMS.');
+    }
+  </script>
+</body>
+
 </html>

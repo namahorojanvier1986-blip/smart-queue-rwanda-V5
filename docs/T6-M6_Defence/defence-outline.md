@@ -105,7 +105,7 @@ Course: Software Engineering and User-Centred Design | Team: T6 | Tag: m6
 > A: Janvier - PM, Requirements, M1. Jeavis - UX/UI, Tech Lead, Code. Eraste - Research, QA, Testing, DB, Docs.
 
 **Q9: What would you improve?**
-> A: Real SMS, PostgreSQL, Login, USSD, Kinyarwanda / English switch, Analytics.
+> A: Real SMS,Login, USSD, Kinyarwanda / English switch, Analytics.
 
 **Q10: How did you test?**
 > A: M5: 12 Test Cases - Normal, Priority, No Phone, Empty Queue, Complete, No Show, Manager, Mobile, CSS, Navigation. All PASS.

@@ -63,9 +63,9 @@ test('a fresh installation requires the first-run setup', async () => {
   assert.equal((await api('POST', '/setup', { institutionName: '' })).status, 400);
 
   const done = await api('POST', '/setup', {
-    institutionName: 'Umurenge SACCO',
-    branchName: 'Nyamirambo',
-    managerName: 'Grace Mukamana',
+    institutionName: 'Umucyo Sacco',
+    branchName: 'Rwamagana',
+    managerName: 'Jean Paul',
     username: 'admin',
     password: 'admin12345',
     counters: 4,
@@ -81,7 +81,7 @@ test('a fresh installation requires the first-run setup', async () => {
   assert.equal((await api('POST', '/setup', { institutionName: 'Other' })).status, 409);
   const after = await api('GET', '/info');
   assert.equal(after.body.setupRequired, false);
-  assert.equal(after.body.institutionName, 'Umurenge SACCO');
+  assert.equal(after.body.institutionName, 'Umucyo Sacco');
 
   // Manager adds a teller from the dashboard
   const teller = await api(
@@ -238,7 +238,7 @@ test('notifications are written in the language the customer chose', async () =>
   assert.equal(rw.body.language, 'rw');
   const n = rw.body.notifications[0];
   assert.match(n.title, /^Tike \d{3} yemejwe$/);
-  assert.match(n.message, /Murakaza neza kuri Umurenge SACCO/);
+  assert.match(n.message, /Murakaza neza kuri Umucyo Sacco/);
   assert.match(n.message, /Kubikuza amafaranga/);
   assert.equal(n.data.service, 'Cash Withdrawal'); // data lets the page re-render it in English
   assert.equal(n.data.serviceRw, 'Kubikuza amafaranga');

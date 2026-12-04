@@ -1,0 +1,43 @@
+<mxfile host="Electron">
+  <diagram name="SmartQueue Architecture" id="0">
+    <mxGraphModel dx="1081" dy="516" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#66FF66;strokeColor=#6c8ebf;" value="Customer / SACCO Client" vertex="1">
+          <mxGeometry height="60" width="180" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9933;strokeColor=#82b366;" value="Kiosk / Browser&#xa;React 18 + Vite" vertex="1">
+          <mxGeometry height="60" width="180" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#66FFFF;strokeColor=#b85450;" value="Backend API&#xa;Node.js + Express" vertex="1">
+          <mxGeometry height="60" width="180" x="360" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#9673a6;" value="Database&#xa;PostgreSQL - 8 tables" vertex="1">
+          <mxGeometry height="60" width="180" x="680" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F766E;strokeColor=#d6b656;" value="SMS / Notification&#xa;Webhook" vertex="1">
+          <mxGeometry height="60" width="180" x="680" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7" edge="1" parent="1" source="2" style="endArrow=classic;html=1;" target="3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" edge="1" parent="1" source="3" style="endArrow=classic;html=1;" target="4" value="HTTP / REST">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9" edge="1" parent="1" source="4" style="endArrow=classic;html=1;" target="5" value="SQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" edge="1" parent="1" source="4" style="endArrow=classic;html=1;dashed=1;" target="6" value="Notify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" value="Docker Compose - Port 4000 - App + Database in one container" vertex="1">
+          <mxGeometry height="40" width="820" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="AAp9sfHOXLrHkdDp07DJ-11" parent="1" style="whiteSpace=wrap;html=1;" value="Smart_Queue_rwanda_architecture" vertex="1">
+          <mxGeometry height="30" width="460" x="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -84,11 +84,10 @@ Course: Software Engineering and User-Centred Design | Team: T6 | Tag: m6
 > A: Most SACCO customers have feature phones / low storage. Web works on any phone, no download, works on low internet. Future: USSD.
 
 **Q2: How does SMS work? Is it real?**
-> A: In MVP, SMS is a simulated alert (for demo). In production, we will use Africa's Talking API - affordable, works in Rwanda. Code is ready to plug in.
+> A: In MVP,  SMS is simulated in demo, but backend API is ready for Africa's Talking.
 
 **Q3: Where is data stored?**
-> A: MVP uses in-memory array (for demo). Production: PostgreSQL. Queue logic (push, shift, unshift) stays the same.
-
+> A: Data is now in PostgreSQL (Docker db-1), not in-memory. Queue persists even if you restart.
 **Q4: How do you prevent cheating / ensure fairness?**
 > A: First come first served, Queue List visible to all, Ticket number cannot be changed, Priority only for Elderly / Pregnant / Disabled with proof at counter.
 

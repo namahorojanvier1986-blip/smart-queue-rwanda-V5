@@ -1,9 +1,5 @@
 ﻿# Smart Queue Management System for Financial Institutions in Rwanda
 
-![Architecture](docs/images/architecture.png)
-
-![Screenshot](docs/images/screenshot.png)
-
 Digital Queue System for Banks, SACCOs, Microfinance and Insurance in Rwanda.
 
 Customers no longer need to stand in long lines or lose paper tickets. They take a digital ticket, get live updates, and come when it's their turn.

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Queue - Umucyo SACCO Rwamagana</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🏦 Smart Queue - Umucyo SACCO</h1>
+  <p>Rwamagana | Take Ticket, Leave, SMS Calls You Back</p>
+</header>
+
+<nav>
+  <button onclick="showTab('take')">🎫 Take Ticket</button>
+  <button onclick="showTab('track')">👀 Track Queue</button>
+  <button onclick="showTab('teller')">🧑‍💼 Teller View</button>
+</nav>
+
+<!-- TAKE TICKET -->
+<section id="take" class="tab active">
+  <h2>Take a Ticket</h2>
+  <label>Name:</label>
+  <input id="name" placeholder="e.g. Janvier Namahoro">
+  <label>Phone (for SMS):</label>
+  <input id="phone" placeholder="0788 123 456">
+  <label>Service:</label>
+  <select id="service">
+    <option>Deposit / Withdrawal</option>
+    <option>Loan Application</option>
+    <option>Account Opening</option>
+    <option>Other Inquiry</option>
+  </select>
+  <label><input type="checkbox" id="priority"> Priority: Elderly / Pregnant / Disabled</label>
+  <button class="big" onclick="takeTicket()">Get My Ticket →</button>
+  <div id="ticketResult" class="result"></div>
+</section>
+
+<!-- TRACK -->
+<section id="track" class="tab">
+  <h2>Track Your Queue</h2>
+  <p>Enter your ticket number:</p>
+  <input id="trackNum" placeholder="e.g. A-012">
+  <button onclick="trackTicket()">Check Status</button>
+  <div id="trackResult" class="result"></div>
+  <h3>Now Serving</h3>
+  <div id="nowServing" class="board">A-010 at Counter 1</div>
+  <p>Waiting: <b id="waitingCount">4</b> | Avg Wait: <b>12 min</b></p>
+</section>
+
+<!-- TELLER -->
+<section id="teller" class="tab">
+  <h2>Teller - Counter 1</h2>
+  <div id="queueList"></div>
+  <button class="big" onclick="callNext()">📢 Call Next →</button>
+  <button onclick="completeCurrent()">✅ Complete Current</button>
+  <p id="tellerMsg"></p>
+</section>
+
+<footer><p>Team 6 | M3 Prototype | Umucyo SACCO Rwamagana</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

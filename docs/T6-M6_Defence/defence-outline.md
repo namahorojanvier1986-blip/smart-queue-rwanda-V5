@@ -112,8 +112,7 @@ Course: Software Engineering and User-Centred Design | Team: T6 | Tag: m6
 
 ### 5. What To Bring To Defence
 - [ ] Laptop charged + Charger
-- [ ] Open: docs/T6-M3_Design/prototype/index.html in Chrome
-- [ ] Phone for Mobile Demo
+- [ ] Open:http://127.0.0.1:4000 - LIVE Full System (Docker + PostgreSQL)
 - [ ] GitHub link: github.com/namahorojanvier1986-blip/smart-queue-rwanda-V5
 - [ ] Printed: M1 Personas, M5 Test Results
 

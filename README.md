@@ -61,6 +61,8 @@ Smart Queue Rwanda replaces paper tickets with a digital queue for all financial
 - Tools: Git, GitHub, VS Code
 ##  Project Structure
 
+
+```text
 smart-queue-rwanda-V5/
 |-- README.md - project summary, team, how to run
 |-- Dockerfile - production build

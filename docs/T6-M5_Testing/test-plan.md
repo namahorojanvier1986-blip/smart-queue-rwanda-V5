@@ -44,14 +44,7 @@ Date: Dec 2026
 - Failed: 0
 - Pass Rate: 100%
 
-### Bugs Found & Fixed
-| Bug | Fix |
-| --- | --- |
-| Style not loading - style.css in wrong folder | Moved style.css + app.js into same folder as index.html: docs/T6-M3_Design/prototype/ |
-| Git add failed - wrong path index.html | Used correct path: git add docs/T6-M3_Design/prototype/ |
-| Git add failed - wrong folder T6-M2_Design | Used existing folder: docs/T6-M2_Requirements/README.md |
-
-### User Feedback (M1 Personas)
+### User Feedback 
 - Eric (34, businessman): "I can go and do my work, the SMS will call me back (Nshobora kujya gukora akazi, SMS impamagaye ngaruke)" - Liked SMS
 - Mama Rose (66, elderly): Priority button clear, large font needed - PASS
 - Claudine (31, teller): CALL NEXT in 1 click - Fast, PASS
